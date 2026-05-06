@@ -14,12 +14,9 @@ export default function Login() {
     e.preventDefault();
     try {
       const response = await api.post('/auth/signin', { usernameOrEmail, password });
-      const { accessToken } = response.data;
+      const { accessToken, username, role } = response.data;
       
-      // Decoding JWT to get user info (mocked here since we didn't add jwt-decode yet)
-      // Ideally you return user details along with JWT from the backend.
-      // Assuming backend might be updated later, let's just set the token for now.
-      setAuth(accessToken, { id: 1, username: usernameOrEmail, email: usernameOrEmail, role: 'SUPER_ADMIN' }); 
+      setAuth(accessToken, { id: 1, username: username || usernameOrEmail, email: usernameOrEmail, role: role || 'CUSTOMER' }); 
       navigate('/');
     } catch (err) {
       setError('Invalid credentials');

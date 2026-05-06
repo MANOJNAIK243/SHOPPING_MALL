@@ -41,7 +41,11 @@ public class AuthService {
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String jwt = tokenProvider.generateToken(authentication);
-        return ResponseEntity.ok(new JwtAuthenticationResponse(jwt));
+        
+        com.mall.backend.security.CustomUserDetails userDetails = (com.mall.backend.security.CustomUserDetails) authentication.getPrincipal();
+        String role = userDetails.getAuthorities().iterator().next().getAuthority().replace("ROLE_", "");
+
+        return ResponseEntity.ok(new JwtAuthenticationResponse(jwt, userDetails.getUsername(), role));
     }
 
     @Transactional
